@@ -9,6 +9,8 @@
 - Criar as tabelas: `flask --app run init-db` (ou `python -m app.database`). A aplicação também cria a base de dados no arranque se o ficheiro não existir.
 - Num serviço ou rota: `from app.database import get_db` e `get_db().execute(...)`.
 - As chaves estrangeiras estão sempre activas (`PRAGMA foreign_keys = ON`).
+- Dados de exemplo para desenvolvimento: `python -m app.seed_dev` (idempotente; utilizadores `professor@exemplo.ao` e `coordenador@exemplo.ao`, palavra-passe `teste123`).
+- **Atenção:** `CREATE TABLE IF NOT EXISTS` não altera tabelas já existentes. Quem já tem `instance/caderneta.db` criada com o esquema antigo deve apagá-la e correr `flask --app run init-db` (ou `python -m app.seed_dev`) para receber as novas restrições.
 
 ## 2. Tabelas
 
@@ -28,9 +30,10 @@
 
 - Rejeitar uma queixa exige justificação (RF14, RN03).
 - Uma queixa avaliada guarda quem a avaliou (RNF08).
-- Só se cria uma ocorrência a partir de uma queixa `ACEITE` (RN04), e cada queixa origina no máximo uma ocorrência (RF20).
+- Só se cria uma ocorrência a partir de uma queixa `ACEITE` (RN04), cada queixa origina no máximo uma ocorrência (RF20), e uma queixa com ocorrência não pode voltar a `PENDENTE` ou `REJEITADA` (trigger `trg_queixa_com_ocorrencia_fica_aceite`).
 - Anular uma ocorrência exige justificação e o utilizador que anulou (RF24, RN07, RNF08). A ocorrência nunca é apagada (RF25, RN08).
-- Um aluno com histórico não pode ser apagado fisicamente; usa-se `ativo = 0` (RF07, RN08).
+- Um aluno com histórico não pode ser apagado fisicamente; usa-se `ativo = 0` (RF07, RN08). `ativo = 0` exige `eliminado_em` e `ativo = 1` exige-o vazio.
+- `turma.ano_lectivo` é obrigatório, para que a unicidade de (`designacao`, `ano_lectivo`) funcione.
 - Não há associações duplicadas aluno–ocorrência nem aluno–queixa.
 - Uma ocorrência pode ter zero medidas (RF31, RN05).
 
