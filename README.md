@@ -26,10 +26,10 @@ O sistema pretende centralizar as informações relativas aos alunos, às ocorr�
 
 | Membro | Responsabilidade |
 |---|---|
-| Arsénio Almeida | Desenvolvimento da aplicação e testes |
-| Fernando Alves  | Prototipagem e desenvolvimento da interface |
-| Simony Campos   | Coordenação do projecto e acompanhamento das Sprints |
-| Yolokeny Mbambi | Levantamento e documentação dos requisitos |
+| Arsénio Almeida | Configuração da base de dados SQLite, desenvolvimento dos modelos e testes |
+| Fernando Alves | Preparação do ambiente Python, inicialização do Flask e desenvolvimento da interface |
+| Simony Campos | Apoio à configuração da base de dados e desenvolvimento dos modelos |
+| Yolokeny Mbambi | Arquitectura, estrutura inicial do backend e coordenação do projecto e acompanhamento das Sprints |
 
 ## 5. Organização do projecto
 
