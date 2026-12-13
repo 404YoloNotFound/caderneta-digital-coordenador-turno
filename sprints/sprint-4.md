@@ -78,3 +78,16 @@ Serão registados:
 **Estado:** A preencher no final da sprint.
 
 A avaliação final deverá reflectir o progresso real da equipa, independentemente do que estava inicialmente planeado.
+
+
+## 8. Registo do Membro 3 (Arsénio)
+
+### Reunião diária – 13/12/2026
+- **Fiz:** esquema SQLite (9 tabelas), ligação `get_db`, comando `init-db`, modelos iniciais e 21 testes; PR #14 aberto (issue #10).
+- **Vou fazer:** corrigir o que os revisores pedirem no PR #14 e rever o PR de um colega.
+- **Impedimentos:** lista oficial de medidas predefinidas por confirmar; diferenças em relação a `docs/modelo-dados.md` por validar com a equipa.
+
+### Contribuição e revisão de código
+| Contribuição | Revisão de código feita |
+|---|---|
+| PR #14 – Implementar Base de Dados (issue #10) | A registar quando houver PR de um colega |
