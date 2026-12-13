@@ -49,7 +49,7 @@ class Utilizador(_Base):
 class Turma(_Base):
     id_turma: Optional[int]
     designacao: str
-    ano_lectivo: Optional[str] = None
+    ano_lectivo: str
 
 
 @dataclass

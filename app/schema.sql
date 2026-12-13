@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS utilizador (
 CREATE TABLE IF NOT EXISTS turma (
     id_turma        INTEGER PRIMARY KEY AUTOINCREMENT,
     designacao      TEXT NOT NULL,
-    ano_lectivo     TEXT,
+    ano_lectivo     TEXT NOT NULL,   -- obrigatorio: com NULL o UNIQUE nao impedia duplicados
     UNIQUE (designacao, ano_lectivo)
 );
 
@@ -28,7 +28,9 @@ CREATE TABLE IF NOT EXISTS aluno (
     id_turma          INTEGER REFERENCES turma(id_turma),
     ativo             INTEGER NOT NULL DEFAULT 1 CHECK (ativo IN (0, 1)),
     eliminado_em      TEXT,
-    criado_em         TEXT NOT NULL DEFAULT (datetime('now'))
+    criado_em         TEXT NOT NULL DEFAULT (datetime('now')),
+    -- coerencia da eliminacao logica: aluno inactivo tem data de eliminacao e vice-versa.
+    CHECK ((ativo = 1 AND eliminado_em IS NULL) OR (ativo = 0 AND eliminado_em IS NOT NULL))
 );
 
 -- Queixa submetida por um professor (RF08-RF16).
@@ -85,6 +87,15 @@ BEFORE INSERT ON ocorrencia
 WHEN (SELECT estado FROM queixa WHERE id_queixa = NEW.id_queixa) IS NOT 'ACEITE'
 BEGIN
     SELECT RAISE(ABORT, 'Apenas queixas aceites podem ser formalizadas como ocorrencias');
+END;
+
+-- RN02/RN04: uma queixa que ja originou uma ocorrencia nao pode deixar de estar ACEITE.
+CREATE TRIGGER IF NOT EXISTS trg_queixa_com_ocorrencia_fica_aceite
+BEFORE UPDATE OF estado ON queixa
+WHEN NEW.estado <> 'ACEITE'
+     AND EXISTS (SELECT 1 FROM ocorrencia WHERE id_queixa = NEW.id_queixa)
+BEGIN
+    SELECT RAISE(ABORT, 'Uma queixa com ocorrencia formalizada tem de permanecer ACEITE');
 END;
 
 CREATE TABLE IF NOT EXISTS aluno_ocorrencia (
